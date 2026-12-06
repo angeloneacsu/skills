@@ -36,6 +36,31 @@ cp -r skills/skills/<name> ~/.claude/skills/        # user-level
 | [gcp-iam-analyzer](skills/gcp-iam-analyzer/SKILL.md) | gcloud / gsutil / bq commands → exact IAM permissions, predefined vs custom roles, and a ready Terraform snippet (google provider, or the repo's own IAM tfvars shape). |
 | [k8s-scoring-fix](skills/k8s-scoring-fix/SKILL.md) | Kubernetes resource-efficiency fixes on helm / kustomize stacks: CPU/memory right-sizing from real usage, probes (Spring Boot, OIDC-protected frontends, Cloud SQL proxy), non-root hardening, validated with `kubectl diff`, plus technical / executive / plain-English reports. |
 | [java-wildfly-performance](skills/java-wildfly-performance/SKILL.md) | JVM (JDK 17/21/25) + WildFly (Undertow, io, IronJacamar) tuning for heavy-load Jakarta EE apps. Scripts: unified-GC-log analyzer, thread-dump analyzer, `standalone.xml` validator, JDK-aware JVM flag recommender. |
+| [pr-comments](skills/pr-comments/SKILL.md) | Desktop notification when a human comments on one of your open PRs (systemd user timer + `gh`); clicking opens a terminal with Claude Code in a temporary detached worktree, where the skill walks through unresolved comments one by one (fix / modify / skip / mark handled) and posts nothing without your OK. Linux + systemd + `notify-send` only. |
+
+### pr-comments setup
+Linux with systemd user units, `gh` (authenticated), `jq`, `notify-send` (`busctl` checks that a notification server is running). Scripts are copied out of the
+plugin cache, so re-run the installer after a plugin update:
+```bash
+bash skills/pr-comments/scripts/pr-comments-install    # path inside your clone / the plugin cache
+$EDITOR ~/.config/pr-comments/config                   # orgs, clone roots, worktree dir, terminal, schedule
+pr-comments-poll --dry-run                             # show what would be notified
+```
+Installs scripts to `~/.local/bin`, data to `~/.local/share/pr-comments`, and the `pr-comments.timer`
+(default every 5 min, Mon-Fri 08:00-19:00). First run notifies every actionable comment, one notification
+per PR; `pr-comments-poll --reset [--all]` replays that wave. After an auth error the timer is stopped;
+clicking the notification opens `/angelo-skills:pr-comments --fix-auth`, which ends with `pr-comments-poll --resume`
+(the poller also resumes by itself once `gh auth status` passes again). The terminal runs the namespaced
+plugin form `/angelo-skills:pr-comments`; if you installed the skill manually as a user skill
+(`~/.claude/skills/`), the plain `/pr-comments` works instead. On a first install the timer is not enabled
+until you have edited the config and re-run the installer.
+
+**Desktop on another machine** (e.g. you work over ssh in a VM without a graphical session): install on
+both. On the machine with `gh` and the clones set `RUN_TIMER=no` (no timer there). On the desktop set
+`REMOTE=<ssh destination>` (bare, as in `ssh <dest>`) and `TERMINAL` (e.g. `konsole -e`, `terminator -x`); there the timer runs
+`ssh REMOTE pr-comments-poll --emit`, shows the notifications and keeps the seen-state, and a click opens a
+local terminal with `ssh -t REMOTE pr-comments-open --here …`. The desktop needs `ssh` with a key usable
+from a systemd user unit (the installer checks), `jq` and `notify-send`; it does not need `gh`.
 
 ### epic-autopilot extras
 - `skills/epic-autopilot/templates/HANDOFF-TEMPLATE.md` — copy per epic as the rolling handoff
