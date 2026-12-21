@@ -43,6 +43,9 @@ Positions are computed, so leave them out. Order matters a little: neighbours in
 | `gone:1` | exists now, retired in the target state |
 | `rot`, `len`, `dx`, `dz` | rotation in degrees; length of a `wall` or `tunnel`; small shift from the automatic place |
 
+An autoscaled or scheduled resource is one node, for example `s:'variable, follows the schedule'` and
+`ops:'1 server, 05:00-20:30 UTC on weekdays (read 2026-01-15 with <command>)'`.
+
 **Kinds:** `svc` service · `app` one application · `appduo` two related services · `appdev` applications in development ·
 `appgroup` a group of applications · `others` applications of other teams · `db` database · `queue` queue or stream ·
 `bucket` file storage · `vault` secrets · `archive` registry or log store · `gate` gateway or ingress · `tunnel` VPN or

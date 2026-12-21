@@ -14,7 +14,8 @@ every zone and building, and writes `city/city.html`. Never write or copy scene 
 
 1. Scan the project: code, infrastructure as code (Terraform, Helm, Kubernetes manifests, compose files), CI/CD
    workflows, config, docs, the issue tracker and your memory files. Read only: no calls to live systems unless
-   the user asks.
+   the user asks. For what changes at run time (autoscaling, schedules), look for where the active configuration
+   is kept; if only a live system has it, name the read-only command and ask to run it.
 2. Write `city/city-data.js`. Start from `SKILL_DIR/assets/example/city-data.js` (an invented shop that uses every
    field) and look fields, kinds and icons up in [references/data-format.md](references/data-format.md).
 3. Write `city/inventory.md`: per zone, what you found and where (`file:line`), what you looked at and left out,
@@ -50,6 +51,11 @@ If the project has an older city with its own hand-written scene, do not overwri
 - **Plain words.** Ordinary IT vocabulary in the user's language ("Log bucket"), no metaphors. `META.lang` is `en`
   or `ro`; for another language pass the interface texts in `META.text`.
 - **Nothing invented.** Every building has a `src`. What you could not confirm is ❓ in the inventory.
+- **Dynamic resources are shown as dynamic.** An autoscaled group, a scheduled start/stop or a machine that exists only
+  during a build has no fixed count or state. Draw the group as one building, say "variable" in its subtitle, and
+  give the current value with its date and the command that reads it in `ops`. Show the schedule as a flow.
+  Settle it from the configuration, not by asking the user: when the code only seeds a value (a schedule kept on a
+  shared disk, limits changed by a job), the active copy wins; write down both and where they differ.
 - **A connector is never alone.** For each gateway, tunnel and firewall some flow shows what enters and where it goes.
 - **Planned work is visible.** `layer:'target'` is a wireframe under "Now" and solid under "Target"; undecided ideas
   are `layer:'idea'` and show only under "Proposals".
