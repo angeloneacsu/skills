@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds a 3D city page.   node build.mjs <city-dir> [--check]
-// Reads <city-dir>/city-data.js, validates it, places every zone and building, writes <city-dir>/city.html + vendor/.
+// Reads <city-dir>/city-data.js, validates it, places every zone and building, writes <city-dir>/city.html.
+// The page is one self-contained file (three.js, styles and data inside), so it can be sent and opened on its own.
 // --check = validate only. Exit 1 on errors; warnings do not stop the build.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -128,8 +129,8 @@ META.title = META.title || 'Project city'; META.lang = META.lang || 'en'; META.b
 const js = (n, v) => `const ${n}=${JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};`;
 const data = [js('META', META), js('ICON', ICON), js('ZONES', ZONES), js('PLOTS', plain.map(e => e.box).filter(Boolean)), js('NODES', NODES), js('FLOWS', FLOWS), js('INCIDENTS', INCIDENTS)].join('\n');
 const html = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const parts = {LANG: html(META.lang), TITLE: html(META.title), CSS: read('city.css'), DATA: data, ENGINE: engine};
+const parts = {LANG: html(META.lang), TITLE: html(META.title), CSS: read('city.css'), DATA: data, ENGINE: engine,
+  VENDOR: `/*\n${read('vendor/LICENSE')}*/\n${read('vendor/three.min.js')}\n${read('vendor/OrbitControls.js')}`};
 fs.writeFileSync(path.join(dir, 'city.html'), read('page.html').replace(/\{\{(\w+)\}\}/g, (_, k) => parts[k]));
-fs.mkdirSync(path.join(dir, 'vendor'), {recursive: true});
-for (const f of fs.readdirSync(path.join(ASSETS, 'vendor'))) fs.copyFileSync(path.join(ASSETS, 'vendor', f), path.join(dir, 'vendor', f));
+if (fs.existsSync(path.join(dir, 'vendor', 'three.min.js'))) console.log(`note: ${path.join(dir, 'vendor')} is from an older build and no longer used`);
 console.log(`built ${path.join(dir, 'city.html')}: ${ZONES.length} zones, ${NODES.length} nodes, ${FLOWS.length} flows, ${INCIDENTS.length} incidents`);
