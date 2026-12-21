@@ -25,7 +25,7 @@ every zone and building, and writes `city/city.html`. Never write or copy scene 
 
 ## Phase 2: build and look
 
-1. `node SKILL_DIR/scripts/build.mjs city` writes `city/city.html` and `city/vendor/`.
+1. `node SKILL_DIR/scripts/build.mjs city` writes `city/city.html`: one self-contained file, about 700 KB.
 2. Check it headless (macOS path shown; elsewhere use `google-chrome` or `chromium`):
 
    ```bash
@@ -36,7 +36,7 @@ every zone and building, and writes `city/city.html`. Never write or copy scene 
 
    `CITY-OK` must appear and `Uncaught` must not. Then open the screenshot: a page that runs can still be
    unreadable. Take one more per flow with `?flow=<id>&step=<n>`; also `?node=`, `?zone=`, `?inc=`, `?layer=target|idea`.
-3. Give the user the path. Over SSH: `python3 -m http.server 8765 --bind 127.0.0.1` in `city/`, plus a tunnel.
+3. Give the user the path. That one file is enough to send to someone else. Over SSH: `python3 -m http.server 8765 --bind 127.0.0.1` in `city/`, plus a tunnel.
 
 ## Updating an existing city
 
