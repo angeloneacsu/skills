@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+{{CSS}}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui" id="top"><div class="panel" id="title"><b id="name"></b><div class="seg" id="layers"></div></div><div class="panel" id="flows"></div></div>
+<div class="ui panel" id="card"></div>
+<div class="ui panel" id="step"><button id="prev">◀</button><span class="n" id="sn"></span><div><div class="t" id="st"></div><div class="sub" id="ss"></div></div><button id="next">▶</button><button id="stop">✕</button></div>
+<div class="ui panel" id="zones"></div>
+<div class="ui panel" id="hint"></div>
+<div class="ui" id="upd"></div>
+<div class="ui panel" id="err"></div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script>
+{{DATA}}
+{{ENGINE}}
+</script>
+</body>
+</html>
